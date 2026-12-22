@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SONORA</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="icon" href="img/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles/swiper.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"
+    />
+  </head>
+  <body class="body__img">
+    <audio src="#" controls hidden></audio>
+    <div class="container">
+      <div class="flex gap-4 lg:gap-11 mt-3">
+        <div
+          class="left__header__sidebar section__style sidebar hidden md:inline"
+        >
+          <img src="img/1796292795421.png" class="w-36" alt="" />
+          <div class="side__bar__menu__desktop">
+            <ul
+              class="mt-7 block space-y-8 ml-3 *:text-gray-300 *:inter-medium *:text-[15px] *:hover:translate-x-2 *:transition-all"
+            >
+              <li class="sidebar__link sidebar__link__header__item--active">
+                <a href="#" class="home__link flex items-center justify-between"
+                  >Home
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"
+                    />
+                    <path
+                      d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="sidebar__link">
+                <a
+                  href="#"
+                  class="explore__link flex items-center justify-between"
+                  >Explore
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M19.952 1.651a.75.75 0 0 1 .298.599V16.303a3 3 0 0 1-2.176 2.884l-1.32.377a2.553 2.553 0 1 1-1.403-4.909l2.311-.66a1.5 1.5 0 0 0 1.088-1.442V6.994l-9 2.572v9.737a3 3 0 0 1-2.176 2.884l-1.32.377a2.553 2.553 0 1 1-1.402-4.909l2.31-.66a1.5 1.5 0 0 0 1.088-1.442V5.25a.75.75 0 0 1 .544-.721l10.5-3a.75.75 0 0 1 .658.122Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="sidebar__link">
+                <a
+                  href="#"
+                  class="library__link flex items-center justify-between"
+                  >Your Library
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="size-6"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g fill="none">
+                      <path
+                        fill="currentColor"
+                        d="M13.99 14.75c0-2.24 0-3.36.55-3.94a2 2 0 0 1 1.03-.57c.78-.17 1.73.41 3.64 1.58c1.77 1.08 2.66 1.63 2.88 2.36a2 2 0 0 1 0 1.14c-.22.74-1.1 1.28-2.88 2.36c-1.9 1.17-2.86 1.75-3.64 1.59a2 2 0 0 1-1.03-.58c-.55-.58-.55-1.7-.55-3.94"
+                        opacity=".2"
+                      />
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M21.44 6H2.61m8.01 6h-8m8 6h-8m11.37-3.25c0-2.24 0-3.36.55-3.94a2 2 0 0 1 1.03-.57c.78-.17 1.73.41 3.64 1.58c1.77 1.08 2.66 1.63 2.88 2.36a2 2 0 0 1 0 1.14c-.22.74-1.1 1.28-2.88 2.36c-1.9 1.17-2.86 1.75-3.64 1.59a2 2 0 0 1-1.03-.58c-.55-.58-.55-1.7-.55-3.94"
+                      />
+                    </g>
+                  </svg>
+                </a>
+              </li>
+               <li class="sidebar__link">
+                <a
+                  href="#"
+                  class="liked__link flex items-center justify-between"
+                  >liked musics
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"
+                    />
+                  </svg>
+
+                  
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="side__bar__menu__desktop">
+            <h3 class="text-base text-white inter-bold pb-6 mt-12 pl-2">
+              YOUR Account
+            </h3>
+            <ul
+              class="block space-y-8 ml-3 *:text-gray-300 *:inter-medium *:text-[15px] *:hover:translate-x-2 *:transition-all"
+            >
+              <li class="profile__link sidebar__link">
+                <a
+                  href="#"
+                  class="profile__link flex items-center justify-between"
+                  >Profile
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mobile__menu section__style fixed -left-60 top-0 bottom-0 pt-8 px-2 2xl:px-6 z-[999] w-60 rounded-br-[10px]! rounded-tr-[10px]! rounded-bl-[0px]! rounded-tl-[0]! transition-all inline md:hidden"
+        >
+          <div class="mobile__menu--header flex items-center justify-between">
+            <img src="img/1796292795421.png" class="w-36" alt="" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-6 cursor-pointer text-white close__btn"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+
+          <div class="side__bar__menu">
+            <ul
+              class="mt-7 block space-y-8 ml-3 *:text-gray-300 *:inter-medium *:text-[15px] *:hover:translate-x-2 *:transition-all"
+            >
+              <li
+                class="sidebar__link__mobile sidebar__link__header__item__mobile--active"
+              >
+                <a
+                  href="#"
+                  class="home__mobile__link flex items-center justify-between"
+                  >Home
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"
+                    />
+                    <path
+                      d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="sidebar__link__mobile">
+                <a
+                  href="#"
+                  class="explore__link__mobile flex items-center justify-between"
+                  >Explore
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M19.952 1.651a.75.75 0 0 1 .298.599V16.303a3 3 0 0 1-2.176 2.884l-1.32.377a2.553 2.553 0 1 1-1.403-4.909l2.311-.66a1.5 1.5 0 0 0 1.088-1.442V6.994l-9 2.572v9.737a3 3 0 0 1-2.176 2.884l-1.32.377a2.553 2.553 0 1 1-1.402-4.909l2.31-.66a1.5 1.5 0 0 0 1.088-1.442V5.25a.75.75 0 0 1 .544-.721l10.5-3a.75.75 0 0 1 .658.122Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="sidebar__link__mobile">
+                <a
+                  href="#"
+                  class="library__mobile__link flex items-center justify-between"
+                  >Your Library
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="size-6"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g fill="none">
+                      <path
+                        fill="currentColor"
+                        d="M13.99 14.75c0-2.24 0-3.36.55-3.94a2 2 0 0 1 1.03-.57c.78-.17 1.73.41 3.64 1.58c1.77 1.08 2.66 1.63 2.88 2.36a2 2 0 0 1 0 1.14c-.22.74-1.1 1.28-2.88 2.36c-1.9 1.17-2.86 1.75-3.64 1.59a2 2 0 0 1-1.03-.58c-.55-.58-.55-1.7-.55-3.94"
+                        opacity=".2"
+                      />
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M21.44 6H2.61m8.01 6h-8m8 6h-8m11.37-3.25c0-2.24 0-3.36.55-3.94a2 2 0 0 1 1.03-.57c.78-.17 1.73.41 3.64 1.58c1.77 1.08 2.66 1.63 2.88 2.36a2 2 0 0 1 0 1.14c-.22.74-1.1 1.28-2.88 2.36c-1.9 1.17-2.86 1.75-3.64 1.59a2 2 0 0 1-1.03-.58c-.55-.58-.55-1.7-.55-3.94"
+                      />
+                    </g>
+                  </svg>
+                </a>
+              </li>
+              <li class="sidebar__link__mobile">
+                <a
+                  href="#"
+                  class="liked__mobile__link flex items-center justify-between"
+                  >liked musics
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"
+                    />
+                  </svg>
+
+                  
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="side__bar__menu">
+            <h3 class="text-base text-white inter-bold pb-6 mt-12 pl-2">
+              YOUR Account
+            </h3>
+            <ul
+              class="block space-y-8 ml-3 *:text-gray-300 *:inter-medium *:text-[15px] *:hover:translate-x-2 *:transition-all"
+            >
+              <li class="sidebar__link__mobile">
+                <a
+                  href="#"
+                  class="profile__mobile__link flex items-center justify-between"
+                  >Profile
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
+
+        <div class="rigth__header w-[70%] grow">
+          <header>
+            <div
+              class="w-full mt-6 flex items-center justify-between mb-0 md:mb-10"
+            >
+              <div class="menu__btn text-white cursor-pointer inline md:hidden">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-7 min-[480px]:size-9"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75H12a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div class="header__left hidden md:inline">
+                <p class="inter-bold tracking-wider text-growgreen text-base">
+                  Good afternoon
+                </p>
+                <h2
+                  class="inter-bold text-[22px] lg:text-3xl pt-3 title-gradient"
+                >
+                  Find your next favorite track.
+                </h2>
+              </div>
+              <div class="header__right flex items-center gap-4">
+                <div
+                  class="serach__box ml-2.5 xs:ml-0 p-1 xs:py-3 xs:px-4 w-59 xs:w-80 md:w-16.625 lg:w-80 placeholder:text-[10px] xs:placeholder:text-[13px] hidden xs:flex items-center justify-between bg-transparent section__style rounded-2xl mb-2 md:mb-0"
+                >
+                  <input
+                    maxlength="10"
+                    type="text"
+                    class="search__input text-white outline-none placeholder:inter-medium poppins-medium placeholder:text-white"
+                    placeholder="Search songs, artists..."
+                  />
+                  <div class="search__btn search cursor-pointer *:text-white">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="currentColor"
+                      class="size-6"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <div
+                  class="search__btn__mobile search cursor-pointer *:text-white inline-block xs:hidden"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main>
+            <section class="search__wrapper">
+              <h2
+                class="total__music__finded__wrapper hidden text-2xl inter-bold title-gradient my-3"
+              >
+                <span class="total__music__finded__count">24</span> music finded
+              </h2>
+              <div class="searched__boxs__result hidden">
+                <div
+                  class="searched__boxs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-3 xl:gap-3 2xl:gap-5"
+                ></div>
+                <div
+                  class="pagination__search__wrapper my-4! text-neongreen w-full flex items-center justify-center gap-2 pb-30"
+                ></div>
+              </div>
+              <h2
+                class="serached__message hidden section__style text-white inter-bold py-2.5 px-3 text-center tracking-wide text-xl"
+              >
+                This song or artist is not exist!
+              </h2>
+            </section>
+
+            <div class="main__content">
+              <section class="main__banner">
+                <div
+                  class="header__left flex min-[480]:justify-center min-[480]:items-center h-72 xs:h-52 flex-col-reverse xs:flex-row md:hidden mt-3"
+                >
+                  <div
+                    class="header__left__text w-full xs:w-1/2 text-center xs:text-left"
+                  >
+                    <p
+                      class="inter-bold tracking-wider text-growgreen text-base"
+                    >
+                      Good afternoon
+                    </p>
+                    <h2
+                      class="inter-bold text-2xl xs:text-3xl pt-3 title-gradient"
+                    >
+                      Find your next favorite track.
+                    </h2>
+                  </div>
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 320 220"
+                    fill="none"
+                    class="header-svg grow"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="neon"
+                        x1="65"
+                        y1="35"
+                        x2="250"
+                        y2="190"
+                      >
+                        <stop stop-color="#A3FF78" />
+                        <stop offset="1" stop-color="#43B927" />
+                      </linearGradient>
+
+                      <radialGradient id="disc" cx="50%" cy="45%" r="55%">
+                        <stop stop-color="#263B29" />
+                        <stop offset=".65" stop-color="#101A12" />
+                        <stop offset="1" stop-color="#080A09" />
+                      </radialGradient>
+
+                      <filter
+                        id="glow"
+                        x="-100%"
+                        y="-100%"
+                        width="300%"
+                        height="300%"
+                      >
+                        <feGaussianBlur stdDeviation="7" />
+                      </filter>
+                    </defs>
+
+                    <!-- Ambient glow -->
+                    <circle
+                      cx="175"
+                      cy="110"
+                      r="75"
+                      fill="#83EA50"
+                      opacity=".12"
+                      filter="url(#glow)"
+                    />
+
+                    <!-- Vinyl record -->
+                    <circle
+                      cx="180"
+                      cy="110"
+                      r="79"
+                      fill="url(#disc)"
+                      stroke="#426B38"
+                      stroke-opacity=".5"
+                      stroke-width="1.5"
+                    />
+
+                    <circle
+                      cx="180"
+                      cy="110"
+                      r="66"
+                      stroke="#83EA50"
+                      opacity=".12"
+                    />
+                    <circle
+                      cx="180"
+                      cy="110"
+                      r="54"
+                      stroke="#83EA50"
+                      opacity=".1"
+                    />
+                    <circle
+                      cx="180"
+                      cy="110"
+                      r="40"
+                      stroke="#83EA50"
+                      opacity=".12"
+                    />
+
+                    <circle
+                      cx="180"
+                      cy="110"
+                      r="17"
+                      fill="#17251A"
+                      stroke="#83EA50"
+                      stroke-opacity=".6"
+                    />
+
+                    <circle cx="180" cy="110" r="5" fill="#83EA50" />
+
+                    <!-- Headphone glow -->
+                    <path
+                      d="M111 119V91C111 52 142 29 180 29
+           C218 29 249 52 249 91V119"
+                      stroke="#83EA50"
+                      stroke-width="13"
+                      stroke-linecap="round"
+                      opacity=".3"
+                      filter="url(#glow)"
+                    />
+
+                    <!-- Headphone band -->
+                    <path
+                      d="M111 119V91C111 52 142 29 180 29
+           C218 29 249 52 249 91V119"
+                      stroke="url(#neon)"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                    />
+
+                    <!-- Left ear cup -->
+                    <rect
+                      x="98"
+                      y="91"
+                      width="30"
+                      height="67"
+                      rx="13"
+                      fill="#101B12"
+                      stroke="#83EA50"
+                      stroke-width="2.5"
+                    />
+
+                    <rect
+                      x="105"
+                      y="100"
+                      width="16"
+                      height="49"
+                      rx="8"
+                      fill="#83EA50"
+                      opacity=".18"
+                    />
+
+                    <!-- Right ear cup -->
+                    <rect
+                      x="234"
+                      y="91"
+                      width="30"
+                      height="67"
+                      rx="13"
+                      fill="#101B12"
+                      stroke="#83EA50"
+                      stroke-width="2.5"
+                    />
+
+                    <rect
+                      x="241"
+                      y="100"
+                      width="16"
+                      height="49"
+                      rx="8"
+                      fill="#83EA50"
+                      opacity=".18"
+                    />
+
+                    <!-- Sound waves -->
+                    <g stroke="#83EA50" stroke-width="3" stroke-linecap="round">
+                      <path d="M65 91V129" opacity=".35" />
+                      <path d="M53 101V119" opacity=".5" />
+                      <path d="M277 101V119" opacity=".5" />
+                      <path d="M289 91V129" opacity=".35" />
+                    </g>
+
+                    <!-- Small highlights -->
+                    <circle cx="180" cy="18" r="3" fill="#83EA50" />
+                    <circle
+                      cx="290"
+                      cy="65"
+                      r="2"
+                      fill="#83EA50"
+                      opacity=".6"
+                    />
+                    <circle
+                      cx="69"
+                      cy="158"
+                      r="2"
+                      fill="#83EA50"
+                      opacity=".5"
+                    />
+                  </svg>
+                </div>
+                <div class="swipper__wrapper hidden md:inline md:mt-3">
+                  <div class="swiper mySwiper relative">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide">
+                        <img src="img/banner1.jpg" alt="" />
+                      </div>
+                      <div class="swiper-slide">
+                        <img src="img/banner2 (1).jpg" alt="" />
+                      </div>
+                      <div class="swiper-slide">
+                        <img src="img/banner3.jpg" alt="" />
+                      </div>
+                      <div class="swiper-slide">
+                        <img src="img/banner4.jpg" alt="" />
+                      </div>
+                    </div>
+                    <div
+                      class="swiper-pagination pagination__back flex items-center justify-center"
+                    ></div>
+
+                    <div
+                      class="slider__btns absolute bottom-3 right-4 z-50 flex items-center gap-3 px-5"
+                    >
+                      <div
+                        class="swiper-button-next-custom swiper-button-custom transition-colors"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="size-7 text-neongreen"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M15.75 19.5 8.25 12l7.5-7.5"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        class="swiper-button-prev-custom swiper-button-custom transition-colors"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="size-7 text-neongreen"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="madefor__you">
+                <div
+                  class="madefor__you__header mt-3 mb-5 flex items-center justify-between"
+                >
+                  <h2 class="inter-bold title-gradient text-xl xs:text-2xl">
+                    Made for you
+                  </h2>
+                </div>
+
+                <div
+                  class="madefor__you__boxs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-3 xl:gap-3 2xl:gap-5 pb-30"
+                ></div>
+              </section>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div
+        class="play__box hidden footer section__style rounded-bl-none! rounded-br-none! px-4 fixed left-0 right-0 bottom-0 flex items-center justify-between  gap-2.5 py-5 z-50"
+      >
+        <div class="footer__left flex items-center gap-2 sm:gap-5">
+          <div
+            class="footer__cover w-12 h-12 bg-card flex items-center justify-center overflow-hidden relative"
+          >
+            <img class="music-cover" src="img/cover/cover1.jpg" alt="" />
+          </div>
+          <div class="footer__text">
+            <p class="text-sm music-name text-white inter-bold line-clamp-1">
+              Midnight Drive
+            </p>
+            <p class="inter-medium artist-name pt-1.5 text-xs text-gray-200 line-clamp-1">
+              SONORA Sessions
+            </p>
+          </div>
+        </div>
+        <div
+          class="footer__center grow sm:grow-0 flex items-center flex-col gap-y-4 w-50 "
+        >
+          <div
+            class="footer__center__icons flex items-center gap-4  *:text-white *:cursor-pointer"
+          >
+            <div class="rewind">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  d="M9.195 18.44c1.25.714 2.805-.189 2.805-1.629v-2.34l6.945 3.968c1.25.715 2.805-.188 2.805-1.628V8.69c0-1.44-1.555-2.343-2.805-1.628L12 11.029v-2.34c0-1.44-1.555-2.343-2.805-1.628l-7.108 4.061c-1.26.72-1.26 2.536 0 3.256l7.108 4.061Z"
+                />
+              </svg>
+            </div>
+            <div
+              class="play hidden size-10 section__style flex items-center justify-center rounded-full!"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <div
+              class="pause size-10 section__style flex items-center justify-center rounded-full!"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="4"
+                stroke="currentColor"
+                class="size-6 text-white"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 5.25v13.5m-7.5-13.5v13.5"
+                />
+              </svg>
+            </div>
+            <div class="forward">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="progress__bar w-full h-1 bg-white/10 rounded-2xl">
+            <div
+              class="progress__bar__child w-[0%] h-full bg-neongreen rounded-full"
+            ></div>
+          </div>
+        </div>
+        <div class="footer__rigth">
+          <div
+            class="footer__time hidden sm:flex items-center justify-center gap-y-2 gap-0.5 text-secondary inter-medium *:text-gray-200 pb-2"
+          >
+            <div class="footer__current__time  ">
+              <span class="current__minute">1</span>:<span
+                class="current__secound"
+                >24</span
+              >
+            </div>
+            <span> / </span>
+            <div class="footer__totaltime">3:42</div>
+          </div>
+          <div class="footer__volume hidden md:flex items-center gap-3">
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="40"
+              class="h-1 volume-range"
+            />
+            <div class="volume__icon cursor-pointer hidden md:inline">
+              <div class="volume__up">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-6 text-white"
+                >
+                  <path
+                    d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06Z"
+                  />
+                  <path
+                    d="M15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z"
+                  />
+                </svg>
+              </div>
+              <div class="volume__mute hidden">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6 text-white"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div
+      class="overly fixed inset-0 w-full h-full bg-black/80 z-[888] hidden md:hidden"
+    ></div>
+
+    <div
+      class="playlists__modal hidden z-[1000] fixed inset-0 items-center justify-center px-4"
+    >
+      <div class="playlist__wrapper section__style p-3 w-[511px]">
+        <div
+          class="playlist__wrapper__header flex items-center justify-between"
+        >
+          <div class="close__overly__btn cursor-pointer">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-6 text-white"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <h2 class="text-white inter-bold">Add to playlist</h2>
+        </div>
+        <div class="playlist__overLy__content"></div>
+        <a
+          class="playlist__wrapper__footer flex items-center justify-end pt-2.5 gap-2 text-neongreen"
+          href="#"
+          onclick="insertProfilePageToHome()"
+        >
+          <p class="inter-bold">Create new Playlist</p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="size-5"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 9a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V15a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V9Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div
+      class="playlist__overly hidden overly fixed inset-0 w-full h-full bg-black/80 z-[888]"
+    ></div>
+
+    <div class="loader-wrapper">
+      <div class="loader"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

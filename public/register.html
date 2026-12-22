@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="img/icon.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="body__img overflow-y-hidden">
+    <div class="container h-[100vh] flex items-center justify-center">
+      <div class="login__form__wrapper flex items-center justify-center w-full">
+        <div
+          class="login__form__left w-[400px] xl:w-[25%] mx-auto lg:mx-0 section__style p-3"
+        >
+          <h2 class="inter-bold title-gradient text-xl xs:text-3xl">Welcome</h2>
+          <p class="text-white text-xs xs:text-sm py-1.5 xs:py-3">
+            Sign in to continue listening.
+          </p>
+          <form class="form" onclick="">
+            <div class="full-name">
+              <input
+                type="text"
+                id="user-fullname"
+                class="w-full h-11 section__style rounded-lg! p-3 placeholder:text-white/50 placeholder:text-[13px] outline-none border focus:border-[#83EA50]! focus:shadow-[0_0_12px_rgba(131,234,80,0.12)]! text-white mb-3"
+                placeholder="Enter Full-Name"
+              />
+            </div>
+            <div class="user-name">
+              <input
+                type="text"
+                id="user-name"
+                class="w-full h-11 section__style rounded-lg! p-3 placeholder:text-white/50 placeholder:text-[13px] outline-none border focus:border-neongreen! focus:shadow-[0_0_12px_rgba(131,234,80,0.12)]! transition-all text-white mb-3"
+                placeholder="Enter UserName"
+              />
+            </div>
+            <div class="email">
+              <input
+                type="email"
+                id="user-email"
+                class="w-full h-11 section__style rounded-lg! p-3 placeholder:text-white/50 placeholder:text-[13px] outline-none border focus:border-neongreen! focus:shadow-[0_0_12px_rgba(131,234,80,0.12)]! text-white mb-3"
+                placeholder="Enter email address"
+              />
+            </div>
+            <div class="pass">
+              <input
+                type="password"
+                id="user-pass"
+                class="w-full h-11 section__style rounded-lg! p-3 placeholder:text-white/50 placeholder:text-[13px] outline-none border focus:border-[#83EA50]! focus:shadow-[0_0_12px_rgba(131,234,80,0.12)]! text-white"
+                placeholder="Enter Password"
+              />
+            </div>
+            <button
+              class="form-btn section__style text-white block mt-6 w-full rounded-lg! cursor-pointer py-3 inter-bold text-sm hover:bg-black/10! transition-colors active:bg-black/40!"
+            >
+              Create account
+            </button>
+            <span class="inter-medium text-white text-[13px] mt-3 inline-flex"
+              >Already have an account? <a
+                href="login.html"
+                class="pl-1 inline-block text-neongreen inter-bold text-[13px]"
+              >
+                Log in</a
+              ></span
+            >
+          </form>
+        </div>
+      </div>
+    </div>
+     <div class="loader-wrapper hidden!">
+      <div class="loader"></div>
+    </div>
+    <script type="module" src="js/auth/register.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  </body>
+</html>
