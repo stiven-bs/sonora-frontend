@@ -14,7 +14,6 @@ import {
   hidePlayList,
   urlSearchHandler,
   getSearchedMusic,
-
 } from "./shared.js";
 
 import {
@@ -22,6 +21,7 @@ import {
   getCurrentUserInfos,
   isLogin,
   getTokenFromLocalStorage,
+  removeUrlParams
 } from "./func/util.js";
 
 let avatar = null;
@@ -83,7 +83,6 @@ const removePageFromUrl = () => {
 };
 
 window.addEventListener("load", async () => {
-  removePageFromUrl();
   const searchBtnMobile = document.querySelector(".search__btn__mobile");
   searchBtnMobile.addEventListener("click", () => {
     swal({
@@ -124,21 +123,19 @@ window.addEventListener("load", async () => {
   // made for you handler()
   getingDataLoadingHandler(getAllMusics(), "madefor__you__boxs");
 
-  const likedMobileLink = document.querySelector(".liked__mobile__link")
-  const likedleLink = document.querySelector(".liked__link")
-   likedMobileLink.addEventListener("click",()=>{
+  const likedMobileLink = document.querySelector(".liked__mobile__link");
+  const likedleLink = document.querySelector(".liked__link");
+  likedMobileLink.addEventListener("click", () => {
     removePageFromUrl();
     hideMenuMobileHandler();
-    createLikedPlaylistDetails()
-   }
-   )
+    createLikedPlaylistDetails();
+  });
 
-   likedleLink.addEventListener("click",()=>{
+  likedleLink.addEventListener("click", () => {
     removePageFromUrl();
     hideMenuMobileHandler();
-    createLikedPlaylistDetails()
-   }
-   )
+    createLikedPlaylistDetails();
+  });
 
   // switch to home page handler()
   const homeLink = document.querySelector(".home__link");
@@ -234,25 +231,27 @@ window.addEventListener("load", async () => {
 
   //log out handler
 
-  document.querySelector(".log__out")?.addEventListener("click",()=>{
-     swal({
-    title: "Log Out?",
-    text: "Are you sure you want to log out?",
-    icon: "warning",
-    className: "sonora-warning",
-    buttons: ["No", "Yes"],
-  }).then((res) => {
-    if (res) {
-      localStorage.removeItem("userToken");
-      location.reload();
-    }
+  document.querySelectorAll(".log__out").forEach((item) => {
+    item.addEventListener("click", () => {
+      swal({
+        title: "Log Out?",
+        text: "Are you sure you want to log out?",
+        icon: "warning",
+        className: "sonora-warning",
+        buttons: ["No", "Yes"],
+      }).then((res) => {
+        if (res) {
+          localStorage.removeItem("userToken");
+          location.reload();
+        }
+      });
+    });
   });
-  })
-
-  
 });
 
-const insertHomePageToMainPage = async() => {
+const insertHomePageToMainPage = async () => {
+
+  removeUrlParams()
   const mainContent = document.querySelector(".main__content");
   const headerLeft = document.querySelector(".header__left");
   const searchWrapper = document.querySelector(".search__wrapper");
@@ -567,21 +566,15 @@ const insertHomePageToMainPage = async() => {
   const loader = document.querySelector(".loader-wrapper");
   loader.classList.remove("hidden!");
 
-  try{
-    const musics =await getAllMusics()
-     addMusicHTMLTemplate(
+  try {
+    const musics = await getAllMusics();
+    addMusicHTMLTemplate(
       musics.slice(-5),
       document.querySelector(".madefor__you__boxs"),
     );
-    
-    
-
-  } finally{
-      loader.classList.add("hidden!");
-
-    
+  } finally {
+    loader.classList.add("hidden!");
   }
-
 
   const swiperW = document.querySelector(".mySwiper");
   if (swiperW) {
@@ -601,7 +594,6 @@ const insertHomePageToMainPage = async() => {
     });
   }
 };
-
 
 window.insertExplorToPage = async () => {
   const loader = document.querySelector(".loader-wrapper");
@@ -824,32 +816,34 @@ window.insertExplorToPage = async () => {
       getUrlParams("page"),
     );
     addMusicHTMLTemplate(slicedMusic, document.querySelector(".musics__boxs"));
-    document.querySelectorAll(".pagination__wrapper").forEach((item) => {
-      item.addEventListener("click", (event) => {
-        window.scrollTo(0, 0);
-        let url = new URL(location.href);
-        let searchParams = url.searchParams;
-        searchParams.set("page", event.target.innerHTML.trim());
-        url.search = searchParams.toString();
-        history.pushState({}, "", url);
-        const slicedMusic = paginatioHandler(
-          paginationWrapper,
-          musics,
-          10,
-          getUrlParams("page"),
-        );
 
-        addMusicHTMLTemplate(
-          slicedMusic,
-          document.querySelector(".musics__boxs"),
-        );
-      });
-    });
+    paginationWrapper.addEventListener("click", (event) => {
+  const button = event.target.closest(".pagination__btn");
+        if (!button) return;
+
+  window.scrollTo(0, 0);
+
+  let url = new URL(location.href);
+  url.searchParams.set("page", button.dataset.page);
+
+  history.pushState({}, "", url);
+
+  const slicedMusic = paginatioHandler(
+    paginationWrapper,
+    musics,
+    10,
+    getUrlParams("page"),
+  );
+
+  addMusicHTMLTemplate(
+    slicedMusic,
+    document.querySelector(".musics__boxs"),
+  );
+});
+   
   } finally {
     loader.classList.add("hidden!");
   }
-
- 
 };
 
 window.insertLibraryToPage = async () => {
@@ -1006,16 +1000,18 @@ window.insertLibraryToPage = async () => {
   loaderHandler(getUserPlayLists(), "playlist__boxs");
   getUserPlayLists().then((res) => {
     if (res.length) {
-      document
-        .querySelector(".pagination__wrapper")
-        .addEventListener("click", (e) => {
-          window.scrollTo(0, 0);
+    const paginationWrapper = document.querySelector(".pagination__wrapper");
 
-          const url = new URL(location.href);
-          const searchParams = url.searchParams;
-          searchParams.set("page", e.target.dataset.page);
-          history.pushState({}, "", url);
-          const slicedPlayList = paginatioHandler(
+     paginationWrapper.addEventListener("click", (event) => {
+  const button = event.target.closest(".pagination__btn");
+      if (!button) return;
+    
+  window.scrollTo(0, 0);
+
+   let url = new URL(location.href);
+  url.searchParams.set("page", button.dataset.page);
+  history.pushState({}, "", url);
+ const slicedPlayList = paginatioHandler(
             document.querySelector(".pagination__wrapper"),
             res,
             4,
@@ -1026,8 +1022,7 @@ window.insertLibraryToPage = async () => {
             slicedPlayList,
             document.querySelector(".playlist__boxs"),
           );
-        });
-    } else {
+})} else {
       swal({
         title: "No playlists found!",
         text: "You don't have any playlists yet. Create your first playlist to get started.",
@@ -1275,7 +1270,7 @@ window.insertProfilePageToHome = async () => {
                     </form>
                   </div>
                   <div
-                    class="playlist__boxs w-[60%] grid-cols-2 gap-2 hidden sm:grid"
+                    class="playlist__boxs playlist__profile__boxs w-[60%] grid-cols-2 gap-2 hidden sm:grid"
                   >
                     
                   </div>
@@ -1413,7 +1408,7 @@ const createUserPlayList = async (cover) => {
     formData.append("cover", cover);
     const loader = document.querySelector(".loader-wrapper");
     loader.classList.remove("hidden!");
-    try{
+    try {
       const data = await fetch(
         "https://sonora-backend-ueoc.onrender.com/api/playlists",
         {
@@ -1433,31 +1428,25 @@ const createUserPlayList = async (cover) => {
           text: "Your playlist created successfuly.",
           icon: "success",
           className: "sonora-success",
-        }).then(async(res) => {
-            loader.classList.remove("hidden!")
+        }).then(async (res) => {
+          loader.classList.remove("hidden!");
 
-          try{
-            const userPlaylist = await getUserPlayLists()
+          try {
+            const userPlaylist = await getUserPlayLists();
             addPlayListHTMLTemplate(
               userPlaylist.slice(-4),
               document.querySelector(".playlist__boxs"),
-            )
-          } finally{
-            loader.classList.add("hidden!")
+            );
+          } finally {
+            loader.classList.add("hidden!");
           }
-          
         });
       }
-    } finally{
-    loader.classList.add("hidden!");
-
+    } finally {
+      loader.classList.add("hidden!");
     }
 
-
-
-    window.addEventListener("load", () => {
-     
-    });
+    window.addEventListener("load", () => {});
   }
 };
 
@@ -1473,8 +1462,12 @@ const createLikedPlaylistDetails = () => {
     }
     const tableRow = document.querySelectorAll(".table__row");
 
-  playlistDetailsTimeManager(res.songs,document.querySelector(".playlist__total__minute"),document.querySelector(".playlist__total__hour"))
-    
+    playlistDetailsTimeManager(
+      res.songs,
+      document.querySelector(".playlist__total__minute"),
+      document.querySelector(".playlist__total__hour"),
+    );
+
     playMusicStateInPlaylistHandler(
       tableRow,
       res.songs,
@@ -1493,11 +1486,7 @@ const playMusicStateInPlaylistHandler = (
   let findPlayedMusicIndex;
 
   tableRow.forEach((item, index) => {
-    
-    
     item.addEventListener("click", (event) => {
-      
-      
       localStorage.removeItem(otherPlaylist);
       localStorage.setItem(playlistType, index + 1);
       if (document.querySelector(".palylist__active")) {
@@ -1874,9 +1863,9 @@ const editInfoInputHandler = async () => {
     }
 
     const loader = document.querySelector(".loader-wrapper");
-  loader.classList.remove("hidden!");
+    loader.classList.remove("hidden!");
 
-    try{
+    try {
       const response = await fetch(
         "https://sonora-backend-ueoc.onrender.com/api/profile",
         {
@@ -1906,10 +1895,8 @@ const editInfoInputHandler = async () => {
           className: "sonora-error",
         });
       }
-
-    } finally{
-  loader.classList.add("hidden!");
-
+    } finally {
+      loader.classList.add("hidden!");
     }
   });
 };
@@ -1917,14 +1904,14 @@ const editInfoInputHandler = async () => {
 window.playMusicHandler = async (musicId) => {
   if (isLogin()) {
     const audio = document.querySelector("audio");
-    audio.pause()
+    audio.pause();
     const musicName = document.querySelector(".music-name");
     const artistName = document.querySelector(".artist-name");
     const musicCover = document.querySelector(".music-cover");
 
     const loader = document.querySelector(".loader-wrapper");
-  loader.classList.remove("hidden!");
-    try{
+    loader.classList.remove("hidden!");
+    try {
       const request = await fetch(
         `https://sonora-backend-ueoc.onrender.com/api/songs/${musicId}`,
         {
@@ -1934,17 +1921,16 @@ window.playMusicHandler = async (musicId) => {
         },
       );
       const result = await request.json();
-    
+
       musicName.innerHTML = result.song.title;
       artistName.innerHTML = result.song.artist;
       musicCover.setAttribute("src", result.song.cover);
       audio.setAttribute("src", result.song.audioUrl);
-      
-      audio.play();
-    } finally{
-  loader.classList.add("hidden!");
-    }
 
+      audio.play();
+    } finally {
+      loader.classList.add("hidden!");
+    }
 
     audio.addEventListener("playing", () => {
       localStorage.removeItem("playedMusicInPlaylist");
@@ -2030,8 +2016,7 @@ window.playMusicHandler = async (musicId) => {
   }
 };
 
-const insertPlaylistDetails =  (playlist) => {
-  
+const insertPlaylistDetails = (playlist) => {
   const mainContent = document.querySelector(".main__content");
   mainContent.innerHTML = "";
   mainContent.insertAdjacentHTML(
@@ -2092,7 +2077,7 @@ const insertPlaylistDetails =  (playlist) => {
               </div>
             </section>
             <div class="playlist__songs section__style mt-6 rounded-[10px]!">
-              <div class="playlist__song__wrapper w-full max-h-[372px] overflow-y-auto">
+              <div class="playlist__song__wrapper w-full max-h-[307px] overflow-y-auto">
                ${
                  playlist.songs.length
                    ? `
@@ -2147,13 +2132,14 @@ const insertPlaylistDetails =  (playlist) => {
   `,
   );
 
-  playlistDetailsTimeManager(playlist.songs,document.querySelector(".playlist__total__minute"),document.querySelector(".playlist__total__hour"))
-  
+  playlistDetailsTimeManager(
+    playlist.songs,
+    document.querySelector(".playlist__total__minute"),
+    document.querySelector(".playlist__total__hour"),
+  );
 };
 
 const playlistDetailsTimeManager = (playlist, minuteWrapper, hourWrapper) => {
-  
-  
   let totalMinute = 0,
     totalHour = 0,
     totalDuration = 0;

@@ -31,8 +31,6 @@ const hideMenuMobileHandler = () => {
 window.addEventListener("load", () => {
   userSerachInputHandler();
   const loginState = isLogin();
-  
-  
 
   const sideBarMenuMobile = document.querySelectorAll(
     ".mobile__menu .side__bar__menu ul",
@@ -44,34 +42,7 @@ window.addEventListener("load", () => {
   if (loginState) {
     addTemplateWhenIsLogin(sideBarMenuMobile[1]);
     addTemplateWhenIsLogin(sideBarMenuDesktop[1]);
-
-    // sideBarMenuMobile[1].insertAdjacentHTML("beforeend",`
-    //   <li class="user__login__mobile log__out">
-    //     <a
-    //       href="#"
-    //       class="user__login flex items-center justify-between hover:text-red-500 transition-colors"
-    //       >Log Out
-    //       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-    //         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
-    //       </svg>
-    //     </a>
-    //   </li>
-
-    // `)
   } else {
-    // sideBarMenuMobile[1].insertAdjacentHTML("beforeend",`
-    //   <li class="user__login__mobile log__in">
-    //     <a
-    //       href="login.html"
-    //       class="user__login flex items-center justify-between hover:text-teal-700 transition-colors"
-    //       >Log In
-    //       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-    //         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
-    //       </svg>
-    //     </a>
-    //   </li>
-
-    // `)
     addTemplateWhenIsNotLogin(sideBarMenuMobile[1]);
     addTemplateWhenIsNotLogin(sideBarMenuDesktop[1]);
   }
@@ -149,8 +120,11 @@ const userSerachInputHandler = async () => {
       searchParams.set("page", 1);
       url.search = url.searchParams.toString();
       history.pushState({}, "", url);
-      urlSearchHandler(userSearchedWord);
-      getSearchedMusic();
+      if(userSearchedWord){
+        getSearchedMusic();
+        urlSearchHandler(userSearchedWord);
+      }
+      
     }
   });
 
@@ -160,8 +134,10 @@ const userSerachInputHandler = async () => {
     searchParams.set("page", 1);
     url.search = url.searchParams.toString();
     history.pushState({}, "", url);
-    urlSearchHandler(userSearchedWord);
-    getSearchedMusic();
+      if(userSearchedWord){
+        getSearchedMusic();
+        urlSearchHandler(userSearchedWord);
+      }
   });
 };
 
@@ -182,23 +158,23 @@ const getSearchedMusic = async () => {
 
   const loader = document.querySelector(".loader-wrapper");
   loader.classList.remove("hidden!");
-
+  const request = await fetch(
+    `https://sonora-backend-ueoc.onrender.com/api/songs/search?q=${getUrlParams("q")}`,
+  );
+  const result = await request.json();
   try {
-    const request = await fetch(
-      `https://sonora-backend-ueoc.onrender.com/api/songs/search?q=${getUrlParams("q")}`,
-    );
-    const result = await request.json();
-    totalMusicFindedWrapper.classList.remove("hidden");
-    totalMusicFindedCount.innerHTML = result.total;
-    mainContentWrapper.innerHTML = "";
-    searchedBoxs.innerHTML = "";
-    serachedMessage.classList.add("hidden");
-    searchWrapper.classList.remove("hidden");
-
-    let url = new URL(location.href);
-    let searchParams = url.searchParams;
-
-    if (result.songs.length >= 1) {
+    if (result.success) {
+      
+      totalMusicFindedWrapper.classList.remove("hidden");
+      totalMusicFindedCount.innerHTML = result.total;
+      mainContentWrapper.innerHTML = "";
+      searchedBoxs.innerHTML = "";
+      serachedMessage.classList.add("hidden");
+      searchWrapper.classList.remove("hidden");
+  
+      let url = new URL(location.href);
+      let searchParams = url.searchParams;
+      
       searchedBoxsResult.classList.remove("hidden");
       let findedMusics = paginatioHandler(
         document.querySelector(".pagination__search__wrapper"),
@@ -207,19 +183,19 @@ const getSearchedMusic = async () => {
         getUrlParams("page"),
       );
       addMusicHTMLTemplate(findedMusics, searchedBoxs);
-      document
-        .querySelectorAll(".pagination__search__wrapper")
-        .forEach((item) => {
-          item.addEventListener("click", (event) => {
-            window.scrollTo(0, 0);
+     
+      document.querySelector(".pagination__search__wrapper").addEventListener("click", (event) => {
+  const button = event.target.closest(".pagination__btn");
+    if (!button) return;
+  window.scrollTo(0, 0);
             searchParams.set("q", userSearchedWord);
             url.searchParams.delete("page", url.search.split("=")[2]);
             searchParams.set("page", event.target.innerHTML.trim());
             url.search = searchParams.toString();
             history.pushState({}, "", url);
             getSearchedMusic();
-          });
-        });
+});
+        
     } else {
       serachedMessage.classList.remove("hidden");
       document.querySelector(".pagination__search__wrapper").innerHTML = "";
@@ -780,50 +756,52 @@ const getPlaylistDetails = async () => {
 };
 
 const addPlayListHTMLTemplate = (playlist, wrapper) => {
-  wrapper.innerHTML = "";
-  playlist.forEach((item) => {
-    wrapper.insertAdjacentHTML(
-      "beforeend",
-      `
-      
-        <div
-          class="playlist__box rounded-2xl border border-white/30 bg-white/10 h-[200px] transition-all hover:-translate-y-1"
-        >
-        <a href="#" onclick="addPlaylistDetailsToMianPage('${item._id}')">
-           <img
-          src="${item.cover.startsWith("https://") ? "https://placehold.co/600x600/101510/9cff57?text=My+Playlist" : `https://sonora-backend-ueoc.onrender.com${item.cover}`}"
-          alt=""
-  class="playlist__cover rounded-2xl h-[60%] w-full object-cover"
-/>
-        </a>
-         
-         <div class="flex items-center justify-between">
-         
-         <div>
-          <h2
-            class="palylist__name mt-2 pl-2.5 text-lg text-white inter-medium"
+  if (wrapper) {
+    wrapper.innerHTML = "";
+    playlist.forEach((item) => {
+      wrapper.insertAdjacentHTML(
+        "beforeend",
+        `
+        
+          <div
+            class="playlist__box rounded-2xl border border-white/30 bg-white/10 h-[200px] transition-all hover:-translate-y-1"
           >
-            ${item.title}
-          </h2>
-          <h2
-            class="palylist__count__wrapper pl-2.5 text-base text-white/70 inter-medium"
-          >
-            Songs <span class="playlist__count"> ${item.songs.length}</span>
-          </h2>
-         
-         </div>
-          
-          <div class="remove__btn" onclick="removePlaylist('${item._id}')">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-neongreen cursor-pointer">
-  <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
-</svg>
-        </div>
-         </div>
-        </div>
-      
-    `,
-    );
-  });
+          <a href="#" onclick="addPlaylistDetailsToMianPage('${item._id}')">
+             <img
+            src="${item.cover.startsWith("https://") ? "https://placehold.co/600x600/101510/9cff57?text=My+Playlist" : `https://sonora-backend-ueoc.onrender.com${item.cover}`}"
+            alt=""
+    class="playlist__cover rounded-2xl h-[60%] w-full object-cover"
+  />
+          </a>
+           
+           <div class="flex items-center justify-between">
+           
+           <div>
+            <h2
+              class="palylist__name mt-2 pl-2.5 text-lg text-white inter-medium"
+            >
+              ${item.title}
+            </h2>
+            <h2
+              class="palylist__count__wrapper pl-2.5 text-base text-white/70 inter-medium"
+            >
+              Songs <span class="playlist__count"> ${item.songs.length}</span>
+            </h2>
+           
+           </div>
+            
+            <div class="remove__btn" onclick="removePlaylist('${item._id}')">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-neongreen cursor-pointer">
+    <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
+  </svg>
+          </div>
+           </div>
+          </div>
+        
+      `,
+      );
+    });
+  }
 };
 
 window.removePlaylist = (playlistId) => {
@@ -857,29 +835,34 @@ window.removePlaylist = (playlistId) => {
           }).then(async () => {
             try {
               loader.classList.remove("hidden!");
-              const userPlaylist = await getUserPlayLists();
-              let slicedPalaylist = paginatioHandler(
-                document.querySelector(".playlist__boxs"),
-                userPlaylist,
-                4,
-                getUrlParams("page"),
-              );
-              addPlayListHTMLTemplate(
-                slicedPalaylist,
-                document.querySelector(".playlist__boxs"),
-              );
-
-              addPlayListHTMLTemplate(
-                userPlaylist.slice(-4),
-                document.querySelector(".playlist__boxs"),
-              );
+              const paginationWrapper = document.querySelector(".pagination__wrapper");
+              const userPlaylist = await getUserPlayLists()
+              let slicedPlaylist = paginatioHandler(paginationWrapper,userPlaylist,4,getUrlParams("page"))
+              addPlayListHTMLTemplate(slicedPlaylist,document.querySelector(".playlist__boxs"))
+              paginationWrapper.addEventListener("click", (event) => {
+              const button = event.target.closest("button");
+              console.log(button);
+              
+              if(button.dataset.page){
+                window.scrollTo(0, 0);
+                let url = new URL(location.href);
+                url.searchParams.set("page", button.dataset.page);
+                history.pushState({}, "", url);
+                slicedPlaylist=paginatioHandler(paginationWrapper,userPlaylist,4,getUrlParams("page"))
+                addPlayListHTMLTemplate(slicedPlaylist,document.querySelector(".playlist__boxs"))
+                
+              }
+              })
+              if(document.querySelector(".playlist__profile__boxs ")){
+                addPlayListHTMLTemplate(userPlaylist.slice(-4),document.querySelector(".playlist__profile__boxs"))
+              }
             } finally {
               loader.classList.add("hidden!");
-              console.log("loaded");
             }
           });
         }
       } finally {
+        // location.reload()
         loader.classList.add("hidden!");
       }
     }
@@ -953,7 +936,7 @@ const paginatioHandler = (wrapper, arr, count, currentPage) => {
       `
         <button
           data-page="${i}"
-          class="section__style ${currentPage == i ? "pagination--active" : ""} py-1.5 px-3 rounded-[5px]! inter-bold w-10 text-center"
+          class="section__style pagination__btn  ${currentPage == i ? "pagination--active" : ""} py-1.5 px-3 rounded-[5px]! inter-bold w-10 text-center"
         >
           ${i}
         </button>

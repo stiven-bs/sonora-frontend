@@ -9,7 +9,6 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-500: oklch(63.7% 0.237 25.331);
-    --color-amber-900: oklch(41.4% 0.112 45.904);
     --color-amber-950: oklch(27.9% 0.077 45.635);
     --color-teal-700: oklch(51.1% 0.096 186.391);
     --color-gray-200: oklch(92.8% 0.006 264.531);
@@ -333,9 +332,6 @@
   .mb-10 {
     margin-bottom: calc(var(--spacing) * 10);
   }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
-  }
   .ml-2\.5 {
     margin-left: calc(var(--spacing) * 2.5);
   }
@@ -377,9 +373,6 @@
   }
   .inline-flex {
     display: inline-flex;
-  }
-  .table {
-    display: table;
   }
   .size-2 {
     width: calc(var(--spacing) * 2);
@@ -472,8 +465,8 @@
   .max-h-\[197px\] {
     max-height: 197px;
   }
-  .max-h-\[372px\] {
-    max-height: 372px;
+  .max-h-\[307px\] {
+    max-height: 307px;
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
@@ -529,14 +522,8 @@
   .w-full {
     width: 100%;
   }
-  .flex-grow {
-    flex-grow: 1;
-  }
   .grow {
     flex-grow: 1;
-  }
-  .border-collapse {
-    border-collapse: collapse;
   }
   .-skew-x-\[26deg\] {
     --tw-skew-x: skewX(calc(26deg * -1));
@@ -559,9 +546,6 @@
   }
   .cursor-pointer {
     cursor: pointer;
-  }
-  .resize {
-    resize: both;
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -586,9 +570,6 @@
   }
   .justify-end {
     justify-content: flex-end;
-  }
-  .gap-0 {
-    gap: 0px;
   }
   .gap-0\.5 {
     gap: calc(var(--spacing) * 0.5);
@@ -632,9 +613,6 @@
     margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
   }
-  .gap-x-1 {
-    column-gap: var(--spacing);
-  }
   .gap-x-1\.5 {
     column-gap: calc(var(--spacing) * 1.5);
   }
@@ -650,9 +628,6 @@
     border-top-style: var(--tw-border-style);
     border-top-width: calc(1px * var(--tw-divide-y-reverse));
     border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
-  }
-  :where(.divide-white > :not(:last-child)) {
-    border-color: var(--color-white);
   }
   :where(.divide-white\/5 > :not(:last-child)) {
     border-color: color-mix(in srgb, #f3f3f3 5%, transparent);
@@ -690,9 +665,6 @@
   .rounded-full\! {
     border-radius: calc(infinity * 1px) !important;
   }
-  .rounded-lg {
-    border-radius: var(--radius-lg);
-  }
   .rounded-lg\! {
     border-radius: var(--radius-lg) !important;
   }
@@ -708,17 +680,11 @@
   .rounded-br-\[10px\]\! {
     border-bottom-right-radius: 10px !important;
   }
-  .rounded-br-none {
-    border-bottom-right-radius: 0;
-  }
   .rounded-br-none\! {
     border-bottom-right-radius: 0 !important;
   }
   .rounded-bl-\[0px\]\! {
     border-bottom-left-radius: 0px !important;
-  }
-  .rounded-bl-none {
-    border-bottom-left-radius: 0;
   }
   .rounded-bl-none\! {
     border-bottom-left-radius: 0 !important;
@@ -726,10 +692,6 @@
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
-  }
-  .border-0 {
-    border-style: var(--tw-border-style);
-    border-width: 0px;
   }
   .border-0\! {
     border-style: var(--tw-border-style) !important;
@@ -765,9 +727,6 @@
   .border-neongreen {
     border-color: var(--color-neongreen);
   }
-  .border-white {
-    border-color: var(--color-white);
-  }
   .border-white\/5 {
     border-color: color-mix(in srgb, #f3f3f3 5%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -786,9 +745,6 @@
       border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
     }
   }
-  .bg-black {
-    background-color: var(--color-black);
-  }
   .bg-black\/80 {
     background-color: color-mix(in srgb, #000 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -800,9 +756,6 @@
   }
   .bg-transparent {
     background-color: transparent;
-  }
-  .bg-white {
-    background-color: var(--color-white);
   }
   .bg-white\/10 {
     background-color: color-mix(in srgb, #f3f3f3 10%, transparent);
@@ -893,9 +846,6 @@
   }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
-  }
-  .pb-1 {
-    padding-bottom: var(--spacing);
   }
   .pb-1\.5 {
     padding-bottom: calc(var(--spacing) * 1.5);
@@ -1021,9 +971,6 @@
       color: color-mix(in oklab, var(--color-white) 70%, transparent);
     }
   }
-  .underline {
-    text-decoration-line: underline;
-  }
   .opacity-0 {
     opacity: 0%;
   }
@@ -1042,10 +989,6 @@
   .shadow-\[0_0_10px_rgba\(131\,234\,80\,0\.15\)\,0_0_25px_rgba\(131\,234\,80\,0\.12\)\,0_0_45px_rgba\(131\,234\,80\,0\.06\)\] {
     --tw-shadow: 0 0 10px var(--tw-shadow-color, rgba(131,234,80,0.15)), 0 0 25px var(--tw-shadow-color, rgba(131,234,80,0.12)), 0 0 45px var(--tw-shadow-color, rgba(131,234,80,0.06));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
   }
   .outline-0 {
     outline-style: var(--tw-outline-style);
@@ -1068,15 +1011,6 @@
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
-  .backdrop-filter {
-    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-  }
-  .transition {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
   .transition-all {
     transition-property: all;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -1086,10 +1020,6 @@
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
   }
   .outline-none {
     --tw-outline-style: none;
@@ -1197,48 +1127,6 @@
   .focus\:shadow-\[0_0_12px_rgba\(131\,234\,80\,0\.12\)\]\!:focus {
     --tw-shadow: 0 0 12px var(--tw-shadow-color, rgba(131,234,80,0.12)) !important;
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow) !important;
-  }
-  .active\:scale-30\!:active {
-    --tw-scale-x: 30% !important;
-    --tw-scale-y: 30% !important;
-    --tw-scale-z: 30% !important;
-    scale: var(--tw-scale-x) var(--tw-scale-y) !important;
-  }
-  .active\:scale-50\!:active {
-    --tw-scale-x: 50% !important;
-    --tw-scale-y: 50% !important;
-    --tw-scale-z: 50% !important;
-    scale: var(--tw-scale-x) var(--tw-scale-y) !important;
-  }
-  .active\:-scale-\[1\.7\]\!:active {
-    scale: calc(1.7 * -1) !important;
-  }
-  .active\:-scale-\[1\]\!:active {
-    scale: calc(1 * -1) !important;
-  }
-  .active\:scale-3d\!:active {
-    scale: var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z) !important;
-  }
-  .active\:scale-\[1\.7\]\!:active {
-    scale: 1.7 !important;
-  }
-  .active\:scale-\[1\]\!:active {
-    scale: 1 !important;
-  }
-  .active\:scale-\[2\]\!:active {
-    scale: 2 !important;
-  }
-  .active\:bg-amber-900:active {
-    background-color: var(--color-amber-900);
-  }
-  .active\:bg-amber-900\!:active {
-    background-color: var(--color-amber-900) !important;
-  }
-  .active\:bg-black\/10\!:active {
-    background-color: color-mix(in srgb, #000 10%, transparent) !important;
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-black) 10%, transparent) !important;
-    }
   }
   .active\:bg-black\/40\!:active {
     background-color: color-mix(in srgb, #000 40%, transparent) !important;
@@ -2190,6 +2078,26 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-content {
+  syntax: "*";
+  inherits: false;
+  initial-value: "";
+}
 @property --tw-backdrop-blur {
   syntax: "*";
   inherits: false;
@@ -2225,45 +2133,6 @@
 @property --tw-backdrop-sepia {
   syntax: "*";
   inherits: false;
-}
-@property --tw-ease {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-translate-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-translate-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-translate-z {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-scale-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-scale-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-scale-z {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-content {
-  syntax: "*";
-  inherits: false;
-  initial-value: "";
 }
 @property --tw-text-shadow-color {
   syntax: "*";
@@ -2319,6 +2188,10 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-content: "";
       --tw-backdrop-blur: initial;
       --tw-backdrop-brightness: initial;
       --tw-backdrop-contrast: initial;
@@ -2328,14 +2201,6 @@
       --tw-backdrop-opacity: initial;
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
-      --tw-ease: initial;
-      --tw-translate-x: 0;
-      --tw-translate-y: 0;
-      --tw-translate-z: 0;
-      --tw-scale-x: 1;
-      --tw-scale-y: 1;
-      --tw-scale-z: 1;
-      --tw-content: "";
       --tw-text-shadow-color: initial;
       --tw-text-shadow-alpha: 100%;
     }
