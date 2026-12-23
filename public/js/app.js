@@ -1433,6 +1433,10 @@ const createUserPlayList = async (cover) => {
       );
       const result = await data.json();
       if (result.success) {
+        const userCover = document.querySelector("#user-cover-selected");
+        let cover = "https://placehold.co/600x600/101510/9cff57?text=My+Playlist";
+
+        userCover.value=""
         userPlaylistName.value = "";
         swal({
           timer: 2500,
@@ -2055,7 +2059,9 @@ const insertPlaylistDetails = (playlist) => {
                 class="playlist__info__wrapper mt-5 text-center xs:text-left flex gap-4 flex-col xs:flex-row"
               >
                 <img
-                  src="${playlist.cover}"
+                src="${playlist.cover.includes("uploads")?`https://sonora-backend-ueoc.onrender.com${playlist.cover}`:`${playlist.cover}`}"
+
+                  
                   alt="cover"
                   class="playlist__info__cover size-40 sm:size-50 lg:size-64 border border-white/5 shadow-[0_0_8px_rgba(131,234,80,0.25)] rounded-2xl mx-auto xs:mx-0"
                 />
