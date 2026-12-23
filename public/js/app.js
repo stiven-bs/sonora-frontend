@@ -126,15 +126,27 @@ window.addEventListener("load", async () => {
   const likedMobileLink = document.querySelector(".liked__mobile__link");
   const likedleLink = document.querySelector(".liked__link");
   likedMobileLink.addEventListener("click", () => {
-    removePageFromUrl();
-    hideMenuMobileHandler();
-    createLikedPlaylistDetails();
+    if(isLogin()){
+      
+      
+      removePageFromUrl();
+      hideMenuMobileHandler();
+      createLikedPlaylistDetails();
+    } else{
+    
+      
+      location.replace("login.html")
+    }
   });
 
   likedleLink.addEventListener("click", () => {
-    removePageFromUrl();
-    hideMenuMobileHandler();
-    createLikedPlaylistDetails();
+    if(isLogin()){
+      removePageFromUrl();
+      hideMenuMobileHandler();
+      createLikedPlaylistDetails();
+    } else{
+      location.replace("login.html")
+    }
   });
 
   // switch to home page handler()
@@ -1450,31 +1462,38 @@ const createUserPlayList = async (cover) => {
   }
 };
 
-const createLikedPlaylistDetails = () => {
+const createLikedPlaylistDetails = async () => {
   const mainContent = document.querySelector(".main__content");
-  getLikedPlaylistDetails().then((res) => {
-    insertPlaylistDetails(res);
-    if (res.songs.length) {
+    const loader = document.querySelector(".loader-wrapper");
+    loader.classList.remove("hidden!");
+    try{
+      const likedMusics = await getLikedPlaylistDetails()
+      insertPlaylistDetails(likedMusics);
+    if (likedMusics.songs.length) {
       addPlayListDetailsTableItems(
-        res.songs,
+        likedMusics.songs,
         document.querySelector(".table__body"),
       );
     }
     const tableRow = document.querySelectorAll(".table__row");
 
     playlistDetailsTimeManager(
-      res.songs,
+      likedMusics.songs,
       document.querySelector(".playlist__total__minute"),
       document.querySelector(".playlist__total__hour"),
     );
 
     playMusicStateInPlaylistHandler(
       tableRow,
-      res.songs,
+      likedMusics.songs,
       "playedMusicInLikedPlaylist",
       "playedMusicInUserPlaylist",
     );
-  });
+
+    } finally{
+    loader.classList.add("hidden!");
+      
+    }
 };
 
 const playMusicStateInPlaylistHandler = (
@@ -1784,33 +1803,41 @@ window.insertEditPageToMainPage = () => {
 };
 
 window.addPlaylistDetailsToMianPage = async (playlistId) => {
-  const request = await fetch(
-    `https://sonora-backend-ueoc.onrender.com/api/playlists/${playlistId}`,
-    {
-      headers: {
-        Authorization: `Bearer ${getTokenFromLocalStorage("userToken")}`,
+  const loader = document.querySelector(".loader-wrapper");
+  loader.classList.remove("hidden!");
+  try{
+    const request = await fetch(
+      `https://sonora-backend-ueoc.onrender.com/api/playlists/${playlistId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${getTokenFromLocalStorage("userToken")}`,
+        },
       },
-    },
-  );
-  const result = await request.json();
-  const totalSongs = result.playlist.songs.length;
-
-  const mainContent = document.querySelector(".main__content");
-  // playlistDetailsTimeManager(result.playlist.songs,document.querySelector(".playlist__total__minute"),document.querySelector(".playlist__total__hour"))
-  insertPlaylistDetails(result.playlist);
-  if (result.playlist.songs.length) {
-    addPlayListDetailsTableItems(
-      result.playlist.songs,
-      document.querySelector(".table__body"),
     );
+    const result = await request.json();
+    const totalSongs = result.playlist.songs.length;
+    const mainContent = document.querySelector(".main__content");
+    insertPlaylistDetails(result.playlist);
+    if (result.playlist.songs.length) {
+      addPlayListDetailsTableItems(
+        result.playlist.songs,
+        document.querySelector(".table__body"),
+      );
+    }
+    const tableRow = document.querySelectorAll(".table__row");
+    playMusicStateInPlaylistHandler(
+      tableRow,
+      result.playlist.songs,
+      "playedMusicInUserPlaylist",
+      "playedMusicInLikedPlaylist",
+    );
+  } finally{
+    loader.classList.add("hidden!")
+    
   }
-  const tableRow = document.querySelectorAll(".table__row");
-  playMusicStateInPlaylistHandler(
-    tableRow,
-    result.playlist.songs,
-    "playedMusicInUserPlaylist",
-    "playedMusicInLikedPlaylist",
-  );
+  
+
+
 };
 
 const editInfoInputHandler = async () => {
@@ -2017,6 +2044,7 @@ window.playMusicHandler = async (musicId) => {
 };
 
 const insertPlaylistDetails = (playlist) => {
+  
   const mainContent = document.querySelector(".main__content");
   mainContent.innerHTML = "";
   mainContent.insertAdjacentHTML(
@@ -2150,9 +2178,16 @@ const playlistDetailsTimeManager = (playlist, minuteWrapper, hourWrapper) => {
   totalMinute = Math.floor((totalDuration % 3600) / 60);
 
   minuteWrapper.innerHTML = totalMinute;
-  hourWrapper.innerHTML = totalHour;
+  if(hourWrapper){
+    hourWrapper.innerHTML = totalHour;
+
+  }
+
+  
   if (totalHour === 0) {
-    hourWrapper.innerHTML = "";
+    document.querySelector(".playlist__total__hour__wrapper").innerHTML=""
+    
+    
   }
 };
 

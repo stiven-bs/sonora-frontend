@@ -509,7 +509,8 @@ const addMusicHTMLTemplate = (music, wrapper) => {
 };
 
 const showPlayList = () => {
-  const playlistsModal = document.querySelector(".playlists__modal");
+  if(isLogin()){
+    const playlistsModal = document.querySelector(".playlists__modal");
   const playlistOverly = document.querySelector(".playlist__overly");
   const closeBtn = document.querySelector(".close__overly__btn");
   preaperePlaylistModalBoxs();
@@ -518,6 +519,9 @@ const showPlayList = () => {
   playlistsModal.classList.add("flex");
   playlistOverly.classList.remove("hidden");
   closeBtn.addEventListener("click", hidePlayList);
+  } else{
+    location.replace("login.html")
+  }
 };
 
 const hidePlayList = () => {

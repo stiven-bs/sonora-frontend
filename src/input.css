@@ -243,17 +243,25 @@
 .body__img {
   min-height: 100vh;
  
-  
-  background:
-  radial-gradient(ellipse at 5% 15%, rgba(0, 255, 30, 0.65), transparent 25%),
-  radial-gradient(ellipse at 95% 65%, rgba(0, 220, 40, 0.45), transparent 30%),
-  radial-gradient(ellipse at 40% 75%, rgba(0, 150, 25, 0.3), transparent 35%),
-  radial-gradient(ellipse at 65% 20%, rgba(0, 100, 20, 0.25), transparent 40%),
-  linear-gradient(135deg, #000900, #001500 50%, #000500);
+    background:
+    radial-gradient(
+      ellipse at 0% 20%,
+      rgba(20, 180, 55, 0.24),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 75%,
+      rgba(0, 140, 60, 0.20),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(10, 65, 30, 0.14),
+      transparent 65%
+    ),
+    #050806;
 
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .section__style {
