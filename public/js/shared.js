@@ -18,7 +18,6 @@ const menuMobileHandler = () => {
     document.querySelector(".mobile__menu").style.left = `0px`;
     overLay.classList.remove("hidden");
   });
-
   closeBtn.addEventListener("click", hideMenuMobileHandler);
   overLay.addEventListener("click", hideMenuMobileHandler);
 };
@@ -30,8 +29,8 @@ const hideMenuMobileHandler = () => {
 
 window.addEventListener("load", () => {
   userSerachInputHandler();
+  // log out handler()
   const loginState = isLogin();
-
   const sideBarMenuMobile = document.querySelectorAll(
     ".mobile__menu .side__bar__menu ul",
   );
@@ -46,6 +45,9 @@ window.addEventListener("load", () => {
     addTemplateWhenIsNotLogin(sideBarMenuMobile[1]);
     addTemplateWhenIsNotLogin(sideBarMenuDesktop[1]);
   }
+   document.querySelectorAll(".log__out").forEach((item) => {
+      item.addEventListener("click",logOut);
+    });
 });
 
 const addTemplateWhenIsLogin = (wrapper) => {
@@ -84,7 +86,7 @@ const addTemplateWhenIsNotLogin = (wrapper) => {
   );
 };
 
-window.logOut = () => {
+const logOut = () => {
   swal({
     title: "Log Out?",
     text: "Are you sure you want to log out?",
@@ -99,6 +101,8 @@ window.logOut = () => {
   });
 };
 
+
+
 const urlSearchHandler = (searchedWord) => {
   let url = new URL(location.href);
   let searchParams = url.searchParams;
@@ -108,36 +112,29 @@ const urlSearchHandler = (searchedWord) => {
   userSearchedWord = searchedWord;
 };
 
+const searchUrlHandler = (userSearchedWord) => {
+  let url = new URL(location.href);
+  let searchParams = url.searchParams;
+  searchParams.set("page", 1);
+  url.search = url.searchParams.toString();
+  history.pushState({}, "", url);
+  if (userSearchedWord) {
+    urlSearchHandler(userSearchedWord);
+    getSearchedMusic();
+  }
+};
+
 const userSerachInputHandler = async () => {
   const searchInput = document.querySelector(".search__input");
   const searchBtn = document.querySelector(".search__btn");
 
   searchInput.addEventListener("keyup", (event) => {
     userSearchedWord = event.target.value;
-    if (event.key === "Enter") {
-      let url = new URL(location.href);
-      let searchParams = url.searchParams;
-      searchParams.set("page", 1);
-      url.search = url.searchParams.toString();
-      history.pushState({}, "", url);
-      if(userSearchedWord){
-        getSearchedMusic();
-        urlSearchHandler(userSearchedWord);
-      }
-      
-    }
+    if (event.key === "Enter") searchUrlHandler(userSearchedWord);
   });
 
   searchBtn.addEventListener("click", () => {
-    let url = new URL(location.href);
-    let searchParams = url.searchParams;
-    searchParams.set("page", 1);
-    url.search = url.searchParams.toString();
-    history.pushState({}, "", url);
-      if(userSearchedWord){
-        getSearchedMusic();
-        urlSearchHandler(userSearchedWord);
-      }
+    searchUrlHandler(userSearchedWord);
   });
 };
 
@@ -152,7 +149,6 @@ const getSearchedMusic = async () => {
   const totalMusicFindedCount = document.querySelector(
     ".total__music__finded__count",
   );
-
   const serachedMessage = document.querySelector(".serached__message");
   let filtredMusics = null;
 
@@ -162,19 +158,18 @@ const getSearchedMusic = async () => {
     `https://sonora-backend-ueoc.onrender.com/api/songs/search?q=${getUrlParams("q")}`,
   );
   const result = await request.json();
+
   try {
     if (result.success) {
-      
       totalMusicFindedWrapper.classList.remove("hidden");
       totalMusicFindedCount.innerHTML = result.total;
       mainContentWrapper.innerHTML = "";
       searchedBoxs.innerHTML = "";
       serachedMessage.classList.add("hidden");
       searchWrapper.classList.remove("hidden");
-  
+
       let url = new URL(location.href);
       let searchParams = url.searchParams;
-      
       searchedBoxsResult.classList.remove("hidden");
       let findedMusics = paginatioHandler(
         document.querySelector(".pagination__search__wrapper"),
@@ -183,19 +178,19 @@ const getSearchedMusic = async () => {
         getUrlParams("page"),
       );
       addMusicHTMLTemplate(findedMusics, searchedBoxs);
-     
-      document.querySelector(".pagination__search__wrapper").addEventListener("click", (event) => {
-  const button = event.target.closest(".pagination__btn");
-    if (!button) return;
-  window.scrollTo(0, 0);
-            searchParams.set("q", userSearchedWord);
-            url.searchParams.delete("page", url.search.split("=")[2]);
-            searchParams.set("page", event.target.innerHTML.trim());
-            url.search = searchParams.toString();
-            history.pushState({}, "", url);
-            getSearchedMusic();
-});
-        
+
+      document
+        .querySelector(".pagination__search__wrapper")
+        .addEventListener("click", (event) => {
+          const button = event.target.closest(".pagination__btn");
+          if (!button) return;
+          window.scrollTo(0, 0);
+          searchParams.set("q", userSearchedWord);
+          searchParams.set("page", event.target.innerHTML.trim());
+          url.search = searchParams.toString();
+          history.pushState({}, "", url);
+          getSearchedMusic();
+        });
     } else {
       serachedMessage.classList.remove("hidden");
       document.querySelector(".pagination__search__wrapper").innerHTML = "";
@@ -509,18 +504,18 @@ const addMusicHTMLTemplate = (music, wrapper) => {
 };
 
 const showPlayList = () => {
-  if(isLogin()){
+  if (isLogin()) {
     const playlistsModal = document.querySelector(".playlists__modal");
-  const playlistOverly = document.querySelector(".playlist__overly");
-  const closeBtn = document.querySelector(".close__overly__btn");
-  preaperePlaylistModalBoxs();
+    const playlistOverly = document.querySelector(".playlist__overly");
+    const closeBtn = document.querySelector(".close__overly__btn");
+    preaperePlaylistModalBoxs();
 
-  playlistsModal.classList.remove("hidden");
-  playlistsModal.classList.add("flex");
-  playlistOverly.classList.remove("hidden");
-  closeBtn.addEventListener("click", hidePlayList);
-  } else{
-    location.replace("login.html")
+    playlistsModal.classList.remove("hidden");
+    playlistsModal.classList.add("flex");
+    playlistOverly.classList.remove("hidden");
+    closeBtn.addEventListener("click", hidePlayList);
+  } else {
+    location.replace("login.html");
   }
 };
 
@@ -839,26 +834,46 @@ window.removePlaylist = (playlistId) => {
           }).then(async () => {
             try {
               loader.classList.remove("hidden!");
-              const paginationWrapper = document.querySelector(".pagination__wrapper");
-              const userPlaylist = await getUserPlayLists()
-              let slicedPlaylist = paginatioHandler(paginationWrapper,userPlaylist,4,getUrlParams("page"))
-              addPlayListHTMLTemplate(slicedPlaylist,document.querySelector(".playlist__boxs"))
+              const paginationWrapper = document.querySelector(
+                ".pagination__wrapper",
+              );
+              const userPlaylist = await getUserPlayLists();
+              let slicedPlaylist = paginatioHandler(
+                paginationWrapper,
+                userPlaylist,
+                4,
+                getUrlParams("page"),
+              );
+              addPlayListHTMLTemplate(
+                slicedPlaylist,
+                document.querySelector(".playlist__boxs"),
+              );
               paginationWrapper.addEventListener("click", (event) => {
-              const button = event.target.closest("button");
-              console.log(button);
-              
-              if(button.dataset.page){
-                window.scrollTo(0, 0);
-                let url = new URL(location.href);
-                url.searchParams.set("page", button.dataset.page);
-                history.pushState({}, "", url);
-                slicedPlaylist=paginatioHandler(paginationWrapper,userPlaylist,4,getUrlParams("page"))
-                addPlayListHTMLTemplate(slicedPlaylist,document.querySelector(".playlist__boxs"))
-                
-              }
-              })
-              if(document.querySelector(".playlist__profile__boxs ")){
-                addPlayListHTMLTemplate(userPlaylist.slice(-4),document.querySelector(".playlist__profile__boxs"))
+                const button = event.target.closest("button");
+                console.log(button);
+
+                if (button.dataset.page) {
+                  window.scrollTo(0, 0);
+                  let url = new URL(location.href);
+                  url.searchParams.set("page", button.dataset.page);
+                  history.pushState({}, "", url);
+                  slicedPlaylist = paginatioHandler(
+                    paginationWrapper,
+                    userPlaylist,
+                    4,
+                    getUrlParams("page"),
+                  );
+                  addPlayListHTMLTemplate(
+                    slicedPlaylist,
+                    document.querySelector(".playlist__boxs"),
+                  );
+                }
+              });
+              if (document.querySelector(".playlist__profile__boxs ")) {
+                addPlayListHTMLTemplate(
+                  userPlaylist.slice(-4),
+                  document.querySelector(".playlist__profile__boxs"),
+                );
               }
             } finally {
               loader.classList.add("hidden!");

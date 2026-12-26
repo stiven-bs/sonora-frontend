@@ -42,7 +42,6 @@ window.addEventListener("load", () => {
       }
     } finally{
   loader.classList.add("hidden!");
-
     }
       
   })

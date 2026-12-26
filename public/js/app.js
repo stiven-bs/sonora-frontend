@@ -21,91 +21,15 @@ import {
   getCurrentUserInfos,
   isLogin,
   getTokenFromLocalStorage,
-  removeUrlParams
+  removeUrlParams,
 } from "./func/util.js";
 
 let avatar = null;
 
-const swiperW = document.querySelector(".mySwiper");
-
-if (swiperW) {
-  const swiper = new Swiper(".mySwiper", {
-    navigation: {
-      nextEl: ".swiper-button-prev-custom",
-      prevEl: ".swiper-button-next-custom ",
-    },
-    loop: true,
-    autoplay: {
-      delay: 2000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      el: ".swiper-pagination",
-    },
-  });
-}
-
-const getingDataLoadingHandler = async (data, wrapper) => {
-  const loader = document.querySelector(".loader-wrapper");
-  loader.classList.remove("hidden");
-  try {
-    const res = await data;
-
-    addMusicHTMLTemplate(res.slice(-5), document.querySelector(`.${wrapper}`));
-  } catch (error) {
-    console.log(error);
-  } finally {
-    loader.classList.add("hidden!");
-  }
-};
-
-const urlPaginationHandler = () => {
-  const url = new URL(location.href);
-  const searchParams = url.searchParams;
-  searchParams.set("page", 1);
-  history.pushState({}, "", url);
-};
-
-const sidebarActiveClassHandler = (allSidebar, activeClass) => {
-  allSidebar.forEach((item) => {
-    item.addEventListener("click", (link) => {
-      document.querySelector(`.${activeClass}`).classList.remove(activeClass);
-      link.target.classList.add(activeClass);
-    });
-  });
-};
-
-const removePageFromUrl = () => {
-  let url = new URL(location.href);
-  url.searchParams.delete("page", url.search.split("=")[2]);
-  url.search = url.searchParams.toString();
-  history.pushState({}, "", url);
-};
-
 window.addEventListener("load", async () => {
+  swiperConfiguration();
   const searchBtnMobile = document.querySelector(".search__btn__mobile");
-  searchBtnMobile.addEventListener("click", () => {
-    swal({
-      content: {
-        element: "input",
-        attributes: {
-          placeholder: "Search songs, artists...",
-          type: "text",
-        },
-      },
-    }).then((res) => {
-      if (res) {
-        let url = new URL(location.href);
-        let searchParams = url.searchParams;
-        searchParams.set("page", 1);
-        url.search = url.searchParams.toString();
-        history.pushState({}, "", url);
-        urlSearchHandler(res);
-        getSearchedMusic();
-      }
-    });
-  });
-
+  userSerachInputHandler();
   menuMobileHandler();
   localStorage.removeItem("playedMusicInLikedPlaylist");
   localStorage.removeItem("playedMusicInUserPlaylist");
@@ -125,36 +49,18 @@ window.addEventListener("load", async () => {
 
   const likedMobileLink = document.querySelector(".liked__mobile__link");
   const likedleLink = document.querySelector(".liked__link");
-  likedMobileLink.addEventListener("click", () => {
-    if(isLogin()){
-      
-      
-      removePageFromUrl();
-      hideMenuMobileHandler();
-      createLikedPlaylistDetails();
-    } else{
-    
-      
-      location.replace("login.html")
-    }
-  });
 
-  likedleLink.addEventListener("click", () => {
-    if(isLogin()){
-      removePageFromUrl();
-      hideMenuMobileHandler();
-      createLikedPlaylistDetails();
-    } else{
-      location.replace("login.html")
-    }
-  });
+  likedMobileLink.addEventListener("click", ()=> {
+    initializePages(createLikedPlaylistDetails)
+    hideMenuMobileHandler()
+  })
+  likedleLink.addEventListener("click", ()=> initializePages(createLikedPlaylistDetails))
 
   // switch to home page handler()
   const homeLink = document.querySelector(".home__link");
   const homeMobileLink = document.querySelector(".home__mobile__link");
   homeLink.addEventListener("click", () => {
     removePageFromUrl();
-
     hideMenuMobileHandler();
     insertHomePageToMainPage();
   });
@@ -171,10 +77,7 @@ window.addEventListener("load", async () => {
     exploreLinkMobile.addEventListener("click", () => {
       removePageFromUrl();
       hideMenuMobileHandler();
-      const url = new URL(location.href);
-      const searchParams = url.searchParams;
-      searchParams.set("page", 1);
-      history.pushState({}, "", url);
+      urlPaginationHandler();
       insertExplorToPage();
     });
   }
@@ -190,27 +93,14 @@ window.addEventListener("load", async () => {
   const libraryLink = document.querySelector(".library__link");
   const libraryMobileLink = document.querySelector(".library__mobile__link");
   if (libraryLink) {
-    libraryLink.addEventListener("click", () => {
-      if (isLogin()) {
-        removePageFromUrl();
-
-        urlPaginationHandler();
-        insertLibraryToPage();
-      } else {
-        location.replace("login.html");
-      }
+    libraryLink.addEventListener("click", ()=>{
+      initializePages(insertLibraryToPage)
     });
   }
   if (libraryMobileLink) {
     libraryMobileLink.addEventListener("click", () => {
       hideMenuMobileHandler();
-      if (isLogin()) {
-        removePageFromUrl();
-        urlPaginationHandler();
-        insertLibraryToPage();
-      } else {
-        location.replace("login.html");
-      }
+      initializePages(insertLibraryToPage)
     });
   }
 
@@ -218,67 +108,107 @@ window.addEventListener("load", async () => {
   const profileLink = document.querySelector(".profile__link");
   const profileMobileLink = document.querySelector(".profile__mobile__link");
   if (profileLink) {
-    profileLink.addEventListener("click", () => {
-      if (isLogin()) {
-        removePageFromUrl();
+    profileLink.addEventListener("click", ()=>{
+      initializePages(insertProfilePageToHome)
 
-        insertProfilePageToHome();
-      } else {
-        location.replace("login.html");
-      }
     });
   }
   if (profileMobileLink) {
     profileMobileLink.addEventListener("click", () => {
-      if (isLogin()) {
-        removePageFromUrl();
-
-        hideMenuMobileHandler();
-        insertProfilePageToHome();
-      } else {
-        location.replace("login.html");
-      }
+      hideMenuMobileHandler();
+      initializePages(insertProfilePageToHome)
     });
   }
-
-  //log out handler
-
-  document.querySelectorAll(".log__out").forEach((item) => {
-    item.addEventListener("click", () => {
-      swal({
-        title: "Log Out?",
-        text: "Are you sure you want to log out?",
-        icon: "warning",
-        className: "sonora-warning",
-        buttons: ["No", "Yes"],
-      }).then((res) => {
-        if (res) {
-          localStorage.removeItem("userToken");
-          location.reload();
-        }
-      });
-    });
-  });
 });
 
-const insertHomePageToMainPage = async () => {
+const swiperConfiguration = () => {
+  const swiperW = document.querySelector(".mySwiper");
 
-  removeUrlParams()
-  const mainContent = document.querySelector(".main__content");
-  const headerLeft = document.querySelector(".header__left");
+  if (swiperW) {
+    const swiper = new Swiper(".mySwiper", {
+      navigation: {
+        nextEl: ".swiper-button-prev-custom",
+        prevEl: ".swiper-button-next-custom ",
+      },
+      loop: true,
+      autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+      },
+    });
+  }
+};
+
+const getingDataLoadingHandler = async (data, wrapper) => {
+  const loader = document.querySelector(".loader-wrapper");
+  loader.classList.remove("hidden");
+  try {
+    const res = await data;
+
+    addMusicHTMLTemplate(res.slice(-5), document.querySelector(`.${wrapper}`));
+  } catch (error) {
+    alert("slow internet connection...");
+    location.reload();
+  } finally {
+    loader.classList.add("hidden!");
+  }
+};
+
+const sidebarActiveClassHandler = (allSidebar, activeClass) => {
+  allSidebar.forEach((item) => {
+    item.addEventListener("click", (link) => {
+      document.querySelector(`.${activeClass}`).classList.remove(activeClass);
+      link.target.classList.add(activeClass);
+    });
+  });
+};
+
+const removePageFromUrl = () => {
+  let url = new URL(location.href);
+  url.searchParams.delete("page", url.search.split("=")[2]);
+  url.search = url.searchParams.toString();
+  history.pushState({}, "", url);
+};
+
+const initializePages = (pageName) => {
+  if (isLogin()) {
+    removePageFromUrl();
+    pageName()
+    urlPaginationHandler();
+  } else {
+    location.replace("login.html");
+  }
+};
+
+const urlPaginationHandler = () => {
+  const url = new URL(location.href);
+  const searchParams = url.searchParams;
+  searchParams.set("page", 1);
+  history.pushState({}, "", url);
+};
+
+const removeSearchedInputDataFromPages = () => {
   const searchWrapper = document.querySelector(".search__wrapper");
   const searchInput = document.querySelector(".search__input");
   const totalMusicFindedWrapper = document.querySelector(
     ".total__music__finded__wrapper",
   );
-
-  headerLeft.innerHTML = "";
-  mainContent.innerHTML = "";
   searchWrapper.classList.add("hidden");
   searchInput.value = "";
   totalMusicFindedWrapper.classList.add("hidden");
   userSerachInputHandler();
+};
 
+const insertHomePageToMainPage = async () => {
+  removeUrlParams();
+  const mainContent = document.querySelector(".main__content");
+  const headerLeft = document.querySelector(".header__left");
+  headerLeft.innerHTML = "";
+  mainContent.innerHTML = "";
+  removeSearchedInputDataFromPages();
   mainContent.insertAdjacentHTML(
     "beforeend",
     `
@@ -559,7 +489,6 @@ const insertHomePageToMainPage = async () => {
               </section>
   `,
   );
-
   headerLeft.insertAdjacentHTML(
     "beforeend",
     `
@@ -574,10 +503,8 @@ const insertHomePageToMainPage = async () => {
     
   `,
   );
-
   const loader = document.querySelector(".loader-wrapper");
   loader.classList.remove("hidden!");
-
   try {
     const musics = await getAllMusics();
     addMusicHTMLTemplate(
@@ -587,24 +514,7 @@ const insertHomePageToMainPage = async () => {
   } finally {
     loader.classList.add("hidden!");
   }
-
-  const swiperW = document.querySelector(".mySwiper");
-  if (swiperW) {
-    const swiper = new Swiper(".mySwiper", {
-      navigation: {
-        nextEl: ".swiper-button-prev-custom",
-        prevEl: ".swiper-button-next-custom ",
-      },
-      loop: true,
-      autoplay: {
-        delay: 2000,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-      },
-    });
-  }
+  swiperConfiguration();
 };
 
 window.insertExplorToPage = async () => {
@@ -830,32 +740,30 @@ window.insertExplorToPage = async () => {
     addMusicHTMLTemplate(slicedMusic, document.querySelector(".musics__boxs"));
 
     paginationWrapper.addEventListener("click", (event) => {
-  const button = event.target.closest(".pagination__btn");
-        if (!button) return;
-
-  window.scrollTo(0, 0);
-
-  let url = new URL(location.href);
-  url.searchParams.set("page", button.dataset.page);
-
-  history.pushState({}, "", url);
-
-  const slicedMusic = paginatioHandler(
-    paginationWrapper,
-    musics,
-    10,
-    getUrlParams("page"),
-  );
-
-  addMusicHTMLTemplate(
-    slicedMusic,
-    document.querySelector(".musics__boxs"),
-  );
-});
-   
+      paginatioClickHandler();
+      const slicedMusic = paginatioHandler(
+        paginationWrapper,
+        musics,
+        10,
+        getUrlParams("page"),
+      );
+      addMusicHTMLTemplate(
+        slicedMusic,
+        document.querySelector(".musics__boxs"),
+      );
+    });
   } finally {
     loader.classList.add("hidden!");
   }
+};
+
+const paginatioClickHandler = () => {
+  const button = event.target.closest(".pagination__btn");
+  if (!button) return;
+  window.scrollTo(0, 0);
+  let url = new URL(location.href);
+  url.searchParams.set("page", button.dataset.page);
+  history.pushState({}, "", url);
 };
 
 window.insertLibraryToPage = async () => {
@@ -1012,29 +920,23 @@ window.insertLibraryToPage = async () => {
   loaderHandler(getUserPlayLists(), "playlist__boxs");
   getUserPlayLists().then((res) => {
     if (res.length) {
-    const paginationWrapper = document.querySelector(".pagination__wrapper");
-
-     paginationWrapper.addEventListener("click", (event) => {
-  const button = event.target.closest(".pagination__btn");
-      if (!button) return;
-    
-  window.scrollTo(0, 0);
-
-   let url = new URL(location.href);
-  url.searchParams.set("page", button.dataset.page);
-  history.pushState({}, "", url);
- const slicedPlayList = paginatioHandler(
-            document.querySelector(".pagination__wrapper"),
-            res,
-            4,
-            getUrlParams("page"),
-            "playlist.html",
-          );
-          addPlayListHTMLTemplate(
-            slicedPlayList,
-            document.querySelector(".playlist__boxs"),
-          );
-})} else {
+      const paginationWrapper = document.querySelector(".pagination__wrapper");
+      
+      paginationWrapper.addEventListener("click", (event) => {
+        paginatioClickHandler();
+        const slicedPlayList = paginatioHandler(
+          document.querySelector(".pagination__wrapper"),
+          res,
+          4,
+          getUrlParams("page"),
+          "playlist.html",
+        );
+        addPlayListHTMLTemplate(
+          slicedPlayList,
+          document.querySelector(".playlist__boxs"),
+        );
+      });
+    } else {
       swal({
         title: "No playlists found!",
         text: "You don't have any playlists yet. Create your first playlist to get started.",
@@ -1071,7 +973,6 @@ window.insertProfilePageToHome = async () => {
   removeSearchedInputDataFromPages();
   hidePlayList();
   const mainContent = document.querySelector(".main__content");
-
   mainContent.innerHTML = "";
   mainContent.insertAdjacentHTML(
     "beforeend",
@@ -1328,20 +1229,6 @@ window.insertProfilePageToHome = async () => {
   `,
   );
 
-  const seeAllPlaylist = document.querySelector(".see__all__playlist");
-  const seeAllLiked = document.querySelector(".see__all__liked");
-
-  if (seeAllPlaylist) {
-    seeAllPlaylist.addEventListener("click", () => {
-      const url = new URL(location.href);
-      const searchParams = url.searchParams;
-
-      searchParams.set("page", 1);
-      history.pushState({}, "", url);
-      insertLibraryToPage();
-    });
-  }
-
   const loader = document.querySelector(".loader-wrapper");
 
   try {
@@ -1357,6 +1244,7 @@ window.insertProfilePageToHome = async () => {
 
     const likedCount = document.querySelector(".liked__count");
     likedCount.innerHTML = userLikedMusics.total;
+
     createLikedBoxInProfile(
       document.querySelector(".liked__boxs"),
       userLikedMusics.songs.slice(0, 5),
@@ -1370,13 +1258,10 @@ window.insertProfilePageToHome = async () => {
   const createPlaylistForm = document.querySelector(".create__playlist__form");
   const userCover = document.querySelector("#user-cover-selected");
 
-  userCover.addEventListener("change", (event) => {
-    cover = event.target.files[0];
-  });
+  userCover.addEventListener("change", (event)=> cover = event.target.files[0]);
 
-  createPlaylistForm.addEventListener("submit", async (event) => {
+  createPlaylistForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
     createUserPlayList(cover);
   });
 
@@ -1394,12 +1279,6 @@ window.insertProfilePageToHome = async () => {
       );
     });
     menuMobileHandler();
-  } else {
-  }
-  if (seeAllLiked) {
-    seeAllLiked.addEventListener("click", () => {
-      createLikedPlaylistDetails();
-    });
   }
 };
 
@@ -1434,9 +1313,9 @@ const createUserPlayList = async (cover) => {
       const result = await data.json();
       if (result.success) {
         const userCover = document.querySelector("#user-cover-selected");
-        let cover = "https://placehold.co/600x600/101510/9cff57?text=My+Playlist";
-
-        userCover.value=""
+        let cover =
+          "https://placehold.co/600x600/101510/9cff57?text=My+Playlist";
+        userCover.value = "";
         userPlaylistName.value = "";
         swal({
           timer: 2500,
@@ -1446,7 +1325,6 @@ const createUserPlayList = async (cover) => {
           className: "sonora-success",
         }).then(async (res) => {
           loader.classList.remove("hidden!");
-
           try {
             const userPlaylist = await getUserPlayLists();
             addPlayListHTMLTemplate(
@@ -1461,18 +1339,16 @@ const createUserPlayList = async (cover) => {
     } finally {
       loader.classList.add("hidden!");
     }
-
-    window.addEventListener("load", () => {});
   }
 };
 
 const createLikedPlaylistDetails = async () => {
   const mainContent = document.querySelector(".main__content");
-    const loader = document.querySelector(".loader-wrapper");
-    loader.classList.remove("hidden!");
-    try{
-      const likedMusics = await getLikedPlaylistDetails()
-      insertPlaylistDetails(likedMusics);
+  const loader = document.querySelector(".loader-wrapper");
+  loader.classList.remove("hidden!");
+  try {
+    const likedMusics = await getLikedPlaylistDetails();
+    insertPlaylistDetails(likedMusics);
     if (likedMusics.songs.length) {
       addPlayListDetailsTableItems(
         likedMusics.songs,
@@ -1493,11 +1369,9 @@ const createLikedPlaylistDetails = async () => {
       "playedMusicInLikedPlaylist",
       "playedMusicInUserPlaylist",
     );
-
-    } finally{
+  } finally {
     loader.classList.add("hidden!");
-      
-    }
+  }
 };
 
 const playMusicStateInPlaylistHandler = (
@@ -1506,8 +1380,7 @@ const playMusicStateInPlaylistHandler = (
   playlistType,
   otherPlaylist,
 ) => {
-  let findPlayedMusicIndex;
-
+  
   tableRow.forEach((item, index) => {
     item.addEventListener("click", (event) => {
       localStorage.removeItem(otherPlaylist);
@@ -1520,24 +1393,10 @@ const playMusicStateInPlaylistHandler = (
       item.classList.add("palylist__active");
     });
   });
-  findPlayedMusicIndex = songs.findIndex((item, index) => {
-    return index + 1 == localStorage.getItem(playlistType);
-  });
-  if (findPlayedMusicIndex != -1) {
-    tableRow[findPlayedMusicIndex].classList.add("palylist__active");
-  }
-};
-
-const removeSearchedInputDataFromPages = () => {
-  const searchWrapper = document.querySelector(".search__wrapper");
-  const searchInput = document.querySelector(".search__input");
-  const totalMusicFindedWrapper = document.querySelector(
-    ".total__music__finded__wrapper",
-  );
-  searchWrapper.classList.add("hidden");
-  searchInput.value = "";
-  totalMusicFindedWrapper.classList.add("hidden");
-  userSerachInputHandler();
+  let findPlayedMusicIndex = songs.findIndex((item, index) => index + 1 == localStorage.getItem(playlistType))
+  
+  if (findPlayedMusicIndex != -1) tableRow[findPlayedMusicIndex].classList.add("palylist__active");
+  
 };
 
 window.insertEditPageToMainPage = () => {
@@ -1809,7 +1668,7 @@ window.insertEditPageToMainPage = () => {
 window.addPlaylistDetailsToMianPage = async (playlistId) => {
   const loader = document.querySelector(".loader-wrapper");
   loader.classList.remove("hidden!");
-  try{
+  try {
     const request = await fetch(
       `https://sonora-backend-ueoc.onrender.com/api/playlists/${playlistId}`,
       {
@@ -1835,13 +1694,9 @@ window.addPlaylistDetailsToMianPage = async (playlistId) => {
       "playedMusicInUserPlaylist",
       "playedMusicInLikedPlaylist",
     );
-  } finally{
-    loader.classList.add("hidden!")
-    
+  } finally {
+    loader.classList.add("hidden!");
   }
-  
-
-
 };
 
 const editInfoInputHandler = async () => {
@@ -1889,9 +1744,7 @@ const editInfoInputHandler = async () => {
     userNameLive.innerHTML = userName.value;
     userEmailLive.innerHTML = userEmail.value;
 
-    if (avatar) {
-      formData.append("avatar", avatar);
-    }
+    if (avatar) formData.append("avatar", avatar)
 
     const loader = document.querySelector(".loader-wrapper");
     loader.classList.remove("hidden!");
@@ -1935,7 +1788,6 @@ const editInfoInputHandler = async () => {
 window.playMusicHandler = async (musicId) => {
   if (isLogin()) {
     const audio = document.querySelector("audio");
-    audio.pause();
     const musicName = document.querySelector(".music-name");
     const artistName = document.querySelector(".artist-name");
     const musicCover = document.querySelector(".music-cover");
@@ -1952,7 +1804,6 @@ window.playMusicHandler = async (musicId) => {
         },
       );
       const result = await request.json();
-
       musicName.innerHTML = result.song.title;
       artistName.innerHTML = result.song.artist;
       musicCover.setAttribute("src", result.song.cover);
@@ -1964,26 +1815,27 @@ window.playMusicHandler = async (musicId) => {
     }
 
     audio.addEventListener("playing", () => {
-      localStorage.removeItem("playedMusicInPlaylist");
-
       const footerCurrentTime = document.querySelector(
         ".footer__current__time",
       );
       const footerTotalTime = document.querySelector(".footer__totaltime");
       const playBox = document.querySelector(".play__box");
+
+      localStorage.removeItem("playedMusicInPlaylist");
       playBox.classList.remove("hidden");
 
       let totalSeconds = Math.floor(audio.duration);
       let minutes = Math.floor(totalSeconds / 60);
       let seconds = totalSeconds % 60;
       let totalTime = `${minutes}:${String(seconds).padStart(2, "0")}`;
-      let aaa = null;
+      let musicProgressLine = null;
 
       footerTotalTime.innerHTML = totalTime;
       document.querySelector(".loader-wrapper").classList.add("hidden!");
       let audioTimer = setInterval(() => {
-        aaa = (audio.currentTime / audio.duration) * 100;
-        document.querySelector(".progress__bar__child").style.width = `${aaa}%`;
+        musicProgressLine = (audio.currentTime / audio.duration) * 100;
+        document.querySelector(".progress__bar__child").style.width =
+          `${musicProgressLine}%`;
         let totalSeconds = Math.floor(audio.currentTime);
         let minutes = Math.floor(totalSeconds / 60);
         let seconds = totalSeconds % 60;
@@ -1994,49 +1846,37 @@ window.playMusicHandler = async (musicId) => {
 
     const forwardElem = document.querySelector(".forward");
     const rewindElem = document.querySelector(".rewind");
-
-    forwardElem.addEventListener("click", () => {
-      audio.currentTime += 10;
-    });
-    rewindElem.addEventListener("click", () => {
-      audio.currentTime -= 10;
-    });
-
     const footerVolume = document.querySelector(".footer__volume");
-    audio.volume = 40 / 100;
-
-    footerVolume.addEventListener("input", (event) => {
-      audio.volume = event.target.value / 100;
-    });
-
-    audio.addEventListener("waiting", () => {
-      document.querySelector(".loader-wrapper").classList.remove("hidden!");
-    });
-
     const volumeUpIcon = document.querySelector(".volume__up");
     const volumeMuteIcon = document.querySelector(".volume__mute");
+    const playElem = document.querySelector(".play");
+    const pauseElem = document.querySelector(".pause");
+    audio.volume = 40 / 100;
 
+    forwardElem.addEventListener("click", () => (audio.currentTime += 10));
+    rewindElem.addEventListener("click", () => (audio.currentTime -= 10));
+    footerVolume.addEventListener(
+      "input",
+      (event) => (audio.volume = event.target.value / 100),
+    );
+    audio.addEventListener("waiting", () =>
+      document.querySelector(".loader-wrapper").classList.remove("hidden!"),
+    );
     volumeUpIcon.addEventListener("click", (event) => {
       volumeUpIcon.classList.add("hidden");
       audio.volume = 0;
       volumeMuteIcon.classList.remove("hidden");
     });
-
     volumeMuteIcon.addEventListener("click", (event) => {
       volumeMuteIcon.classList.add("hidden");
       audio.volume = 40 / 100;
       volumeUpIcon.classList.remove("hidden");
     });
-
-    const playElem = document.querySelector(".play");
-    const pauseElem = document.querySelector(".pause");
-
     playElem.addEventListener("click", () => {
       audio.play();
       playElem.classList.add("hidden");
       pauseElem.classList.remove("hidden");
     });
-
     pauseElem.addEventListener("click", () => {
       audio.pause();
       pauseElem.classList.add("hidden");
@@ -2048,7 +1888,6 @@ window.playMusicHandler = async (musicId) => {
 };
 
 const insertPlaylistDetails = (playlist) => {
-  
   const mainContent = document.querySelector(".main__content");
   mainContent.innerHTML = "";
   mainContent.insertAdjacentHTML(
@@ -2059,7 +1898,7 @@ const insertPlaylistDetails = (playlist) => {
                 class="playlist__info__wrapper mt-5 text-center xs:text-left flex gap-4 flex-col xs:flex-row"
               >
                 <img
-                src="${playlist.cover.includes("uploads")?`https://sonora-backend-ueoc.onrender.com${playlist.cover}`:`${playlist.cover}`}"
+                src="${playlist.cover.includes("uploads") ? `https://sonora-backend-ueoc.onrender.com${playlist.cover}` : `${playlist.cover}`}"
 
                   
                   alt="cover"
@@ -2110,8 +1949,8 @@ const insertPlaylistDetails = (playlist) => {
                 </div>
               </div>
             </section>
-            <div class="playlist__songs section__style mt-6 rounded-[10px]!">
-              <div class="playlist__song__wrapper w-full max-h-[307px] overflow-y-auto">
+            <div class="playlist__songs section__style mt-6 mb-30! rounded-[10px]!">
+              <div class="playlist__song__wrapper w-full max-h-[235px] overflow-y-auto overflow-x-hidden">
                ${
                  playlist.songs.length
                    ? `
@@ -2177,24 +2016,14 @@ const playlistDetailsTimeManager = (playlist, minuteWrapper, hourWrapper) => {
   let totalMinute = 0,
     totalHour = 0,
     totalDuration = 0;
-  playlist.forEach((item) => {
-    totalDuration += item.duration;
-  });
+
+  playlist.forEach((item) => (totalDuration += item.duration));
   totalHour = Math.floor(totalDuration / 3600);
   totalMinute = Math.floor((totalDuration % 3600) / 60);
 
   minuteWrapper.innerHTML = totalMinute;
-  if(hourWrapper){
-    hourWrapper.innerHTML = totalHour;
 
-  }
-
-  
-  if (totalHour === 0) {
-    document.querySelector(".playlist__total__hour__wrapper").innerHTML=""
-    
-    
-  }
+  if (hourWrapper) hourWrapper.innerHTML = totalHour;
+  if (totalHour === 0)
+    document.querySelector(".playlist__total__hour__wrapper").innerHTML = "";
 };
-
-
